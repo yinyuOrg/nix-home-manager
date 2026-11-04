@@ -1,5 +1,5 @@
 #!/bin/bash
-# home-manager-setup.sh - 自动化设置 LiMac Home Manager（个人配置外置版）
+# home-manager-setup.sh - 自动化设置 nix-home-manager（个人配置外置版）
 
 set -euo pipefail  # 遇错即退；未定义变量报错；管道错误传播
 
@@ -558,18 +558,18 @@ configure_konsole() {
     mkdir -p ~/.local/share/konsole
 
     # 创建自定义 profile
-    cat > ~/.local/share/konsole/LiMac.profile << EOF
+    cat > ~/.local/share/konsole/nix-home-manager.profile << EOF
 [General]
 Command=$fish_path
-Name=LiMac
+Name=nix-home-manager
 Parent=FALLBACK/
 EOF
 
     log_success "Konsole 配置已创建"
-    log_info "请在 Konsole 中手动选择 LiMac profile:"
+    log_info "请在 Konsole 中手动选择 nix-home-manager profile:"
     log_info "1. 点击右上角菜单按钮"
     log_info "2. 选择 'Create New Profile...'"
-    log_info "3. 选择 LiMac profile"
+    log_info "3. 选择 nix-home-manager profile"
     log_info "4. 设置为默认 profile (可选)"
 }
 
@@ -594,7 +594,7 @@ show_completion() {
         log_info "    chsh -s $fish_path"
         log_info "    然后在 Windows 中执行 wsl --shutdown 使其生效"
     else
-        log_info "- Linux：推荐在 Konsole 中设置 LiMac profile（详见 docs/OPERATIONS.md §3.1）"
+        log_info "- Linux：推荐在 Konsole 中设置 nix-home-manager profile（详见 docs/OPERATIONS.md §3.1）"
     fi
 }
 
@@ -735,16 +735,7 @@ main() {
         validate_profiles_list "$CLI_PROFILES"
     fi
 
-    echo -e "${BLUE}"
-    cat << "EOF"
-██╗     ██╗███╗   ███╗ █████╗  ██████╗
-██║     ██║████╗ ████║██╔══██╗██╔════╝
-██║     ██║██╔████╔██║███████║██║
-██║     ██║██║╚██╔╝██║██╔══██║██║
-███████╗██║██║ ╚═╝ ██║██║  ██║╚██████╗
-╚══════╝╚═╝╚═╝     ╚═╝╚═╝  ╚═╝ ╚═════╝
-EOF
-    echo -e "${NC}"
+    echo -e "${BLUE}nix-home-manager${NC}"
 
     OS_TYPE="$(uname | tr '[:upper:]' '[:lower:]')"
     IS_DARWIN=false
@@ -757,7 +748,7 @@ EOF
     fi
     SYSTEM_NAME=$(get_system_name)
 
-    log_info "开始设置 LiMac Home Manager"
+    log_info "开始设置 nix-home-manager"
     local platform_desc="$(uname) ($OS_TYPE / $(uname -m))"
     if [ "$IS_WSL" = true ]; then
         platform_desc="$platform_desc [WSL2]"

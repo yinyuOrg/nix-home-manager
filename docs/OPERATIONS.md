@@ -1,4 +1,4 @@
-# LiMac/home 操作手册
+# nix-home-manager 操作手册
 
 本文档记录本项目的日常操作、高级安装配置、终端 Shell 设置以及疑难解答。
 
@@ -144,7 +144,7 @@ env HTTPS_PROXY=http://127.0.0.1:7890 nix run nixpkgs#hello
 
 ### 3.1 Linux (KDE Konsole) 设置步骤
 1. 打开 Konsole，点击右上角三横杠菜单，选择 `Create New Profile...`
-2. 设置名称为 `LiMac`。
+2. 设置名称为 `nix-home-manager`。
 3. 勾选设为默认配置文件 `Default profile`。
 4. 将 `Command` 输入框更新为：
    ```sh

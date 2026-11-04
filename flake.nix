@@ -1,5 +1,5 @@
 {
-  description = "LiMac Home Manager configuration";
+  description = "nix-home-manager: cross-platform Home Manager development environment";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
