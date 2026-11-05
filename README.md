@@ -3,6 +3,8 @@
 
 <p>跨平台开发环境，一处配置，处处同步</p>
 
+<p><a href="README_EN.md">English</a> | <strong>简体中文</strong></p>
+
 <p>
   <img src="https://img.shields.io/badge/Nix-Flakes-5277C3?logo=nixos&logoColor=white" alt="Nix Flakes">
   <img src="https://img.shields.io/badge/Home%20Manager-enabled-6AB04C?logo=nixos&logoColor=white" alt="Home Manager">
