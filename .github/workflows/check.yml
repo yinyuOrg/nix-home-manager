@@ -1,0 +1,38 @@
+name: Validate
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Nix and shell checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Check shell script syntax
+        run: |
+          for script in bin/*; do
+            bash -n "$script"
+          done
+
+      - name: Check Nix formatting
+        run: nix fmt -- --fail-on-change
+
+      - name: Check flake structure
+        run: nix flake check --no-build
