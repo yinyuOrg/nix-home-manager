@@ -23,7 +23,6 @@
 - **Home Manager**：集中管理 Shell、Git、工具链与 dotfiles。
 - **自动 Host 生成**：运行一条脚本即可在 `~/.config/limac/host.nix` 生成属于你的本地配置。
 - **分领域包管理**：AI、Python、Java、C++、嵌入式、容器、IDE 按需启用。
-- **系统级 GUI 安装**：Ansible 一键安装 Docker、Chrome、VSCode、微信（仅 Linux）。
 - **内置维护工具**：`nix fmt` 格式化、`bin/update-flake` 更新依赖。
 
 ---
@@ -49,7 +48,6 @@
 - [✅ 已验证平台](#verified-platforms)
 - [🎬 效果预览](#preview)
 - [🚀 快速开始](#quick-start)
-- [🛠️ 系统级安装（可选，仅 Linux）](#system-install)
 - [🔄 日常维护](#daily-ops)
 - [❓ 常见问题速查](#faq)
 - [📖 更多参考](#more-docs)
@@ -149,17 +147,6 @@ bin/home-manager-setup --profiles core,python --git-name "你的名字" --git-em
 
 ---
 
-<a id="system-install"></a>
-## 🛠️ 系统级安装（可选，仅 Linux）
-
-安装系统级 GUI 工具（Docker、Chrome、VSCode、微信），直接运行：
-
-```sh
-bin/install-via-ansible
-```
-
----
-
 <a id="daily-ops"></a>
 ## 🔄 日常维护
 
@@ -179,10 +166,8 @@ bin/install-via-ansible
 
 | 问题 | 快速解决 | 详情 |
 |---|---|---|
-| Nix 提示找不到本地 host 文件 | 确认 `~/.config/limac/host.nix` 存在，且命令带 `--impure` | [OPERATIONS.md §11.1](docs/OPERATIONS.md#111-nix-提示找不到本地-host-文件) |
-| `nix fmt` 报错 `does not provide attribute 'formatter...'` | 确认 `flake.nix` 的 `systems` 包含当前架构 | [OPERATIONS.md §11.2](docs/OPERATIONS.md#112-运行-nix-fmt-报错-does-not-provide-attribute-formatter) |
-| Docker 安装后仍需要 `sudo` | `newgrp docker` 或重新登录 | [OPERATIONS.md §11.3](docs/OPERATIONS.md#113-docker-安装后仍需要-sudo) |
-| 微信安装后缺少依赖 | `sudo apt --fix-broken install` | [OPERATIONS.md §11.4](docs/OPERATIONS.md#114-微信安装后缺少依赖) |
+| Nix 提示找不到本地 host 文件 | 确认 `~/.config/limac/host.nix` 存在，且命令带 `--impure` | [OPERATIONS.md §10.1](docs/OPERATIONS.md#101-nix-提示找不到本地-host-文件) |
+| `nix fmt` 报错 `does not provide attribute 'formatter...'` | 确认 `flake.nix` 的 `systems` 包含当前架构 | [OPERATIONS.md §10.2](docs/OPERATIONS.md#102-运行-nix-fmt-报错-does-not-provide-attribute-formatter) |
 
 ---
 

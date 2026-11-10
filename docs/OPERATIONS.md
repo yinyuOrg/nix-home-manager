@@ -15,32 +15,25 @@
 │   └── OPERATIONS.md       # 本手册
 ├── bin/                   # 辅助脚本
 │   ├── home-manager-setup # 首次初始化脚本（自动生成属于您的 host 配置文件并应用）
-│   ├── update-flake       # 更新 flake.lock
-│   └── install-via-ansible # 运行 Ansible playbook
+│   └── update-flake       # 更新 flake.lock
 ├── flakeModules/          # Flake 模块
 │   ├── default.nix
 │   ├── formatter.nix      # 格式化配置
 │   └── home-manager.nix   # Home Manager 配置输出注册
-├── home/                  # Home Manager 模块（用户环境）
-│   ├── default.nix        # 聚合入口
-│   ├── common.nix         # 基础配置
-│   ├── fish.nix           # Fish Shell
-│   ├── git.nix            # Git 配置
-│   ├── packages.nix       # 软件包聚合
-│   ├── profiles/          # 按领域拆分的软件包
-│   │   ├── ai.nix
-│   │   ├── core.nix
-│   │   ├── python.nix
-│   │   ├── java.nix
-│   │   ├── cpp.nix
-│   │   ├── embedded.nix
-│   │   └── containers.nix
-└── ansible/               # 系统级安装（仅 Debian/Ubuntu）
-    ├── playbook.yml
-    ├── inventory.ini
-    ├── ansible.cfg
-    └── vars/
-        └── default.yml
+└── home/                  # Home Manager 模块（用户环境）
+    ├── default.nix        # 聚合入口
+    ├── common.nix         # 基础配置
+    ├── fish.nix           # Fish Shell
+    ├── git.nix            # Git 配置
+    ├── packages.nix       # 软件包聚合
+    └── profiles/          # 按领域拆分的软件包
+        ├── ai.nix
+        ├── core.nix
+        ├── python.nix
+        ├── java.nix
+        ├── cpp.nix
+        ├── embedded.nix
+        └── containers.nix
 ```
 
 ---
@@ -252,26 +245,6 @@ nix run "nixpkgs#home-manager" -- switch --flake .#aarch64-darwin --impure
 nix run "nixpkgs#home-manager" -- switch --flake .#x86_64-darwin --impure
 ```
 
-### 5.2 应用 Ansible 系统级配置 (仅 Linux)
-
-```sh
-bin/install-via-ansible
-```
-
-等效于：
-
-```sh
-ansible-playbook ansible/playbook.yml -i ansible/inventory.ini --ask-become-pass
-```
-
-Ansible 会安装：
-- Docker
-- Google Chrome
-- VSCode
-- 微信（WeChat）
-
----
-
 ## 6. 更新依赖
 
 ### 6.1 更新 flake.lock
@@ -344,12 +317,6 @@ profileMeta = {
 
 然后重新应用（`home-manager switch --flake .#<system> --impure`）即可。
 
-### 7.3 系统级 GUI 软件
-
-Chrome、VSCode、微信等通过 Ansible 安装。修改 `ansible/vars/default.yml` 或 `ansible/playbook.yml`。
-
----
-
 ## 8. 添加新 Host / 新用户
 
 由于个人配置已外置到 `~/.config/limac/host.nix`，多用户或新设备的添加已极其简化：
@@ -363,39 +330,20 @@ Chrome、VSCode、微信等通过 Ansible 安装。修改 `ansible/vars/default.
 
 ---
 
-## 9. 更新微信下载地址
-
-微信的 `.deb` 下载地址可能会更新。请定期维护 `ansible/vars/default.yml` 中的 `wechat_deb_urls`。
-
-### 9.1 获取微信地址
-
-微信地址通常比较稳定，按架构分别维护：
-
-```yaml
-wechat_deb_urls:
-  x86_64: "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.deb"
-  aarch64: "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.deb"
-```
-
-Playbook 会根据当前机器架构自动选择对应的下载地址；未列出的架构会自动跳过微信安装。
-
----
-
-## 10. 验证与检查
+## 9. 验证与检查
 
 | 目的 | 命令 |
 |---|---|
 | 检查 Nix flake 结构与语法 | `nix flake check --no-build` |
 | 查看注册的所有配置名 | `nix flake show` |
 | 格式化 Nix 文件 | `nix fmt` |
-| 检查 Ansible 语法 | `ansible-playbook --syntax-check ansible/playbook.yml -i ansible/inventory.ini` |
 | 查看 Home Manager 新闻 | `home-manager news` |
 
 ---
 
-## 11. 常见问题
+## 10. 常见问题
 
-### 11.1 Nix 提示找不到本地 host 文件
+### 10.1 Nix 提示找不到本地 host 文件
 
 本项目把个人配置放在仓库外的 `~/.config/limac/host.nix`。请确认：
 
@@ -407,24 +355,6 @@ Playbook 会根据当前机器架构自动选择对应的下载地址；未列�
 nix run "nixpkgs#home-manager" -- switch --flake .#x86_64-linux --impure
 ```
 
-### 11.2 运行 `nix fmt` 报错 `does not provide attribute 'formatter...'`
+### 10.2 运行 `nix fmt` 报错 `does not provide attribute 'formatter...'`
 
 确保 `flake.nix` 中的 `systems` 包含当前机器架构。例如 macOS Apple Silicon 需要 `aarch64-darwin`。
-
-### 11.3 Docker 安装后仍需要 sudo
-
-运行：
-
-```sh
-newgrp docker
-```
-
-或重新登录。
-
-### 11.4 微信安装后缺少依赖
-
-Ansible 最后会自动运行 `apt --fix-broken install`。如果仍失败，可以手动运行：
-
-```sh
-sudo apt --fix-broken install
-```

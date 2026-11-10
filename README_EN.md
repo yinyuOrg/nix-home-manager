@@ -23,7 +23,6 @@
 - **Home Manager**: Centrally manage your shell, Git, toolchains, and dotfiles.
 - **Automatic host configuration**: Run one script to generate your local configuration at `~/.config/limac/host.nix`.
 - **Domain-specific package management**: Enable AI, Python, Java, C++, embedded, container, and IDE tools as needed.
-- **System-level GUI installation**: Install Docker, Chrome, VSCode, and WeChat with Ansible (Linux only).
 - **Built-in maintenance tools**: Format with `nix fmt` and update dependencies with `bin/update-flake`.
 
 ---
@@ -49,7 +48,6 @@
 - [✅ Verified Platforms](#verified-platforms)
 - [🎬 Preview](#preview)
 - [🚀 Quick Start](#quick-start)
-- [🛠️ System-level Installation (Optional, Linux Only)](#system-install)
 - [🔄 Routine Maintenance](#daily-ops)
 - [❓ FAQ](#faq)
 - [📖 Further Reading](#more-docs)
@@ -149,17 +147,6 @@ To use all Nix packages and Fish aliases, switch your terminal shell to the Fish
 
 ---
 
-<a id="system-install"></a>
-## 🛠️ System-level Installation (Optional, Linux Only)
-
-To install system-level GUI tools (Docker, Chrome, VSCode, and WeChat), run:
-
-```sh
-bin/install-via-ansible
-```
-
----
-
 <a id="daily-ops"></a>
 ## 🔄 Routine Maintenance
 
@@ -179,10 +166,8 @@ bin/install-via-ansible
 
 | Problem | Quick Fix | Details |
 |---|---|---|
-| Nix cannot find the local host file | Make sure `~/.config/limac/host.nix` exists and the command includes `--impure` | [OPERATIONS.md §11.1](docs/OPERATIONS.md#111-nix-提示找不到本地-host-文件) (Chinese) |
-| `nix fmt` reports `does not provide attribute 'formatter...'` | Make sure `systems` in `flake.nix` includes the current architecture | [OPERATIONS.md §11.2](docs/OPERATIONS.md#112-运行-nix-fmt-报错-does-not-provide-attribute-formatter) (Chinese) |
-| Docker still requires `sudo` after installation | Run `newgrp docker` or log in again | [OPERATIONS.md §11.3](docs/OPERATIONS.md#113-docker-安装后仍需要-sudo) (Chinese) |
-| WeChat has missing dependencies after installation | Run `sudo apt --fix-broken install` | [OPERATIONS.md §11.4](docs/OPERATIONS.md#114-微信安装后缺少依赖) (Chinese) |
+| Nix cannot find the local host file | Make sure `~/.config/limac/host.nix` exists and the command includes `--impure` | [OPERATIONS.md §10.1](docs/OPERATIONS.md#101-nix-提示找不到本地-host-文件) (Chinese) |
+| `nix fmt` reports `does not provide attribute 'formatter...'` | Make sure `systems` in `flake.nix` includes the current architecture | [OPERATIONS.md §10.2](docs/OPERATIONS.md#102-运行-nix-fmt-报错-does-not-provide-attribute-formatter) (Chinese) |
 
 ---
 
