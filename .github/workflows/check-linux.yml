@@ -1,4 +1,4 @@
-name: Validate
+name: Validate Linux
 
 on:
   push:
@@ -12,14 +12,8 @@ permissions:
 
 jobs:
   check:
-    name: Nix and shell checks (${{ matrix.os }})
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - ubuntu-latest
-          - macos-latest
-    runs-on: ${{ matrix.os }}
+    name: Nix and shell checks (ubuntu-latest)
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Check out repository
