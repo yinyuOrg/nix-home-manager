@@ -100,6 +100,8 @@
 curl -L https://nixos.org/nix/install | sh -s -- --daemon
 ```
 
+> The official installer automatically configures `nix-daemon` and the system-level `nix.conf`. The project setup script then checks the daemon and enables Flakes in your user-level configuration, so the Linux `nix-users` group fix is not needed.
+
 > If you encounter network issues or need to configure a proxy, see the [advanced Nix installation and configuration guide](docs/OPERATIONS.md#2-高级-nix-安装与配置指导) (Chinese).
 
 ### Step 2: Initialize and Apply the Configuration
