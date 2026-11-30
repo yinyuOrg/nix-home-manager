@@ -79,20 +79,20 @@
     sudo apt install nix
     ```
 
-2. Edit `/etc/nix/nix.conf` and add the following basic configuration (**replace `your_username` with your actual username**, which you can find by running `whoami`):
-    ```ini
-    sandbox = true
-    experimental-features = nix-command flakes
-    trusted-users = root your_username
-    build-users-group = nixbld
+2. Check whether the Nix daemon is accessible:
+    ```sh
+    nix --extra-experimental-features nix-command store info
     ```
 
-3. Add the current user to the `nix-users` group, then **restart your computer** for the group change to take effect:
+    If the command succeeds, continue directly to Step 2. You do not need to edit `/etc/nix/nix.conf` manually. The project setup script will check the daemon again and automatically enable Flakes in your user-level `~/.config/nix/nix.conf`.
+
+3. **Only if the command reports a daemon socket permission error and your system uses the `nix-users` group**, add the current user to that group:
     ```sh
     sudo usermod -aG nix-users $(whoami)
+    newgrp nix-users
     ```
 
-    > After restarting, run `id` and confirm that its output includes `nix-users`. To continue temporarily without restarting, run `newgrp nix-users` in the current terminal.
+    Run the check again in the new shell and continue if it succeeds. You can also log out and back in for the group change to take effect. Run `id` to confirm that its output includes `nix-users`. If your system does not have this group or the daemon is not running, see the [advanced installation and troubleshooting guide](docs/OPERATIONS.md#2-高级-nix-安装与配置指导) (Chinese) instead of running these commands.
 
 #### macOS (Apple Silicon)
 

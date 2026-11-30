@@ -79,20 +79,20 @@
     sudo apt install nix
     ```
 
-2. 编辑 `/etc/nix/nix.conf`，写入基础配置（**将 `your_username` 替换为你的实际用户名**，可通过 `whoami` 查看）：
-    ```ini
-    sandbox = true
-    experimental-features = nix-command flakes
-    trusted-users = root your_username
-    build-users-group = nixbld
+2. 检查 Nix daemon 是否可访问：
+    ```sh
+    nix --extra-experimental-features nix-command store info
     ```
 
-3. 将当前用户加入 `nix-users` 组，然后**重启电脑**使组变更生效：
+    如果命令成功，直接进入第二步，无需手动编辑 `/etc/nix/nix.conf`。项目初始化脚本会再次检查 daemon，并自动在用户级 `~/.config/nix/nix.conf` 中开启 Flakes。
+
+3. **仅当上述命令提示 daemon socket 权限不足，且系统使用 `nix-users` 组时**，将当前用户加入该组：
     ```sh
     sudo usermod -aG nix-users $(whoami)
+    newgrp nix-users
     ```
 
-    > 重启后可通过 `id` 命令确认输出中包含 `nix-users`。若临时想在不重启的情况下继续，可在当前终端执行 `newgrp nix-users`。
+    在新 Shell 中重新执行检测命令，成功后继续。也可以注销并重新登录使组权限生效；可通过 `id` 确认输出包含 `nix-users`。如果系统没有该组或 daemon 未运行，请参阅[高级安装与排障指导](docs/OPERATIONS.md#2-高级-nix-安装与配置指导)，不要直接执行上述命令。
 
 #### macOS (Apple Silicon)
 

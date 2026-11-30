@@ -484,7 +484,7 @@ maybe_reselect_profiles() {
 check_nix_daemon_access() {
     log_info "检查 Nix daemon 连接..."
 
-    if nix store info >/dev/null 2>&1; then
+    if nix --extra-experimental-features nix-command store info >/dev/null 2>&1; then
         log_success "Nix daemon 连接正常"
         return 0
     fi

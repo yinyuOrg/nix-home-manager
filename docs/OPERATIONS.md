@@ -49,36 +49,38 @@
 curl -L https://nixos.org/nix/install | sh -s -- --daemon
 ```
 
-### 2.2 Linux (Debian 13) 基础安装（推荐：终端已可翻墙）
+### 2.2 Linux (Debian / Ubuntu) 基础安装
 
-如果你的终端已经可以直接翻墙，只需执行以下极简步骤：
+1. 安装 Nix：
+   ```sh
+   sudo apt install nix
+   ```
+2. 检查 Nix daemon 是否可访问：
+   ```sh
+   nix --extra-experimental-features nix-command store info
+   ```
+   如果命令成功，无需修改系统级 `nix.conf`，直接返回快速开始执行项目初始化。
+3. 仅当错误与 daemon socket 权限有关，且 `/nix/var/nix/daemon-socket` 使用 `nix-users` 组时，执行：
+   ```sh
+   sudo usermod -aG nix-users $(whoami)
+   newgrp nix-users
+   ```
+   在新 Shell 中重新执行检测命令。也可以注销并重新登录，再通过 `id` 确认当前会话已包含 `nix-users`。
 
-#### Step 1: 安装 Nix
-```sh
-sudo apt install nix
-```
+如果检测仍然失败，应继续检查 daemon 是否运行、socket 是否存在以及安装是否完整，而不是直接添加 `trusted-users`。
 
-#### Step 2: 配置 trusted-users（Flakes 必须）
-编辑 `/etc/nix/nix.conf`（可以使用 sudo 权限），填入以下基础配置。
-**注意：** 必须将 `trusted-users` 中的 `your_username` 修改为您当前系统的用户名（可通过 `whoami` 查看）：
-```ini
-sandbox = true
-experimental-features = nix-command flakes 
-trusted-users = root your_username
-build-users-group = nixbld
-```
+### 2.3 什么时候需要编辑 /etc/nix/nix.conf
 
-#### Step 3: 将用户加入 nix-users 组并重启
-```sh
-sudo usermod -aG nix-users $(whoami)
-```
-**注意：执行此操作后，请重新启动电脑以使组变更生效。**
+普通的项目初始化和 Home Manager 使用不需要手动编辑 `/etc/nix/nix.conf`。初始化脚本会自动在 `~/.config/nix/nix.conf` 中启用 `nix-command` 和 `flakes`，并在连接失败时检查常见的 `nix-users` 组权限问题。
 
-#### Step 4: 联通性测试
-重启电脑后，直接运行以下命令测试：
-```sh
-nix run nixpkgs#hello
-```
+只有需要调整系统级或 daemon 行为时，才考虑修改 `/etc/nix/nix.conf`：
+
+- `sandbox`：控制构建沙箱，属于推荐的安全与可复现性设置，不是 Flakes 前置条件。
+- `build-users-group`：指定多用户 daemon 使用的构建用户组，通常由 Nix 软件包配置。
+- `trusted-users`：授予额外的 daemon 权限，不是 Flakes 必需项，也不用于解决普通 socket 组成员权限。
+- `experimental-features`：可以写在系统级或用户级配置中；本项目使用后者。
+
+修改时应将所需选项**合并到现有配置**，不要覆盖其他缓存、密钥或 daemon 设置。使用 systemd 且修改了 daemon 配置时，可执行 `sudo systemctl restart nix-daemon` 使相关设置生效。
 
 ---
 
@@ -87,17 +89,10 @@ nix run nixpkgs#hello
 如果你的终端网络受限、无法直接访问外部网络，可参考本节配置国内镜像源以及手动代理。
 
 #### 1. 配置清华 TUNA 镜像源
-编辑 `/etc/nix/nix.conf`，将配置修改为：
+将以下镜像设置**合并到** `/etc/nix/nix.conf`，保留已有的其他配置：
 ```ini
-sandbox = true
-
-substituters = https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store  https://cache.nixos.org/  
-trusted-substituters = https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store  https://cache.nixos.org/  
-trusted-users = root your_username  
-
-experimental-features = nix-command flakes 
-
-build-users-group = nixbld
+substituters = https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store https://cache.nixos.org/
+trusted-substituters = https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store https://cache.nixos.org/
 ```
 
 #### 2. 为 nix-daemon 守护进程手动配置代理 (默认 7890 端口)
@@ -126,7 +121,7 @@ sudo apt install nix-setup-systemd
 
 #### 4. 带有代理的环境测试
 ```sh
-env HTTPS_PROXY=http://127.0.0.1:7890 nix run nixpkgs#hello
+env HTTPS_PROXY=http://127.0.0.1:7890 nix --extra-experimental-features 'nix-command flakes' run nixpkgs#hello
 ```
 
 ---
