@@ -209,11 +209,13 @@ bin/home-manager-setup
 1. 检查依赖（Nix、Git、Nix daemon 连通性）并开启 Nix Flakes 实验性特性。
 2. 自动获取当前系统的用户名、平台与架构。
 3. 提示输入 Git 全局的用户名和邮箱。
-4. 自选启用的 profile（清单来自 `home/packages.nix` 的 `profileMeta`，默认全部不启用），并在 `~/.config/limac/host.nix` 生成你的本地专属配置文件。
+4. 自选启用的 profile（清单来自 `home/packages.nix` 的 `profileMeta`，默认全部不启用），并在 `~/.config/nix-home-manager/host.nix` 生成你的本地专属配置文件。
 5. **使用 `--impure` 应用**：flake 通过 `--impure` 读取仓库外的本地配置，无需也不会把个人信息提交进仓库。
 6. 自动直接应用当前主仓库的配置。
 
 > 重复运行脚本时：已有 `host.nix` 会展示当前启用的 profile 并询问是否重新选择（默认保持）；旧配置缺少 profiles 块时会引导自选补齐。
+>
+> 旧版本使用 `~/.config/limac/host.nix`。当新路径不存在时，初始化脚本会自动复制旧配置并保留原文件；直接应用 Flake 时也会回退读取旧路径。新、旧文件同时存在时，以新文件为准。
 
 非交互模式（适合脚本化/自动化装机）：
 
@@ -307,7 +309,7 @@ profileMeta = {
 
 ### 7.2 关闭某个领域
 
-在 `~/.config/limac/host.nix` 中设置：
+在 `~/.config/nix-home-manager/host.nix` 中设置：
 
 ```nix
 {
@@ -319,13 +321,13 @@ profileMeta = {
 
 ## 8. 添加新 Host / 新用户
 
-由于个人配置已外置到 `~/.config/limac/host.nix`，多用户或新设备的添加已极其简化：
+由于个人配置已外置到 `~/.config/nix-home-manager/host.nix`，多用户或新设备的添加已极其简化：
 
 1. **在新设备/新用户环境下**，直接运行初始化脚本：
    ```sh
    bin/home-manager-setup
    ```
-2. 脚本会自动为你生成正确的 `~/.config/limac/host.nix` 配置文件。
+2. 脚本会自动为你生成正确的 `~/.config/nix-home-manager/host.nix` 配置文件。
 3. `flakeModules/home-manager.nix` 已提供固定的系统级输出（`x86_64-linux`、`aarch64-linux`、`x86_64-darwin`、`aarch64-darwin`），脚本会自动选择对应输出并带 `--impure` 应用，无需手动修改任何 Nix 代码。
 
 ---
@@ -345,7 +347,7 @@ profileMeta = {
 
 ### 10.1 Nix 提示找不到本地 host 文件
 
-本项目把个人配置放在仓库外的 `~/.config/limac/host.nix`。请确认：
+本项目把个人配置放在仓库外的 `~/.config/nix-home-manager/host.nix`。请确认：
 
 1. 该文件已存在（可重新运行 `bin/home-manager-setup` 生成）。
 2. 所有 `home-manager switch` 命令都带有 `--impure`，否则 Nix 不会读取仓库外的文件。

@@ -21,7 +21,7 @@
 - **Unified across platforms**: Use one configuration across Linux, macOS, and WSL2.
 - **Declarative environment**: Built on Nix Flakes for reproducible, version-controlled environments.
 - **Home Manager**: Centrally manage your shell, Git, toolchains, and dotfiles.
-- **Automatic host configuration**: Run one script to generate your local configuration at `~/.config/limac/host.nix`.
+- **Automatic host configuration**: Run one script to generate your local configuration at `~/.config/nix-home-manager/host.nix`.
 - **Domain-specific package management**: Enable AI, Python, Java, C++, embedded, container, and IDE tools as needed.
 - **Built-in maintenance tools**: Format with `nix fmt` and update dependencies with `bin/update-flake`.
 
@@ -114,7 +114,7 @@ The script interactively completes the following steps:
 
 1. **Check dependencies**: Verify that Nix and Git are installed and the Nix daemon is accessible.
 2. **Enable Flakes**: Automatically configure `~/.config/nix/nix.conf`.
-3. **Generate your local configuration**: Create `~/.config/limac/host.nix` based on the current username and platform, and **let you choose which profiles to enable** (core/Python/Java/C++/AI/embedded/containers; all are disabled by default, and the list is parsed from `home/packages.nix`).
+3. **Generate your local configuration**: Create `~/.config/nix-home-manager/host.nix` based on the current username and platform, and **let you choose which profiles to enable** (core/Python/Java/C++/AI/embedded/containers; all are disabled by default, and the list is parsed from `home/packages.nix`).
 4. **Apply with `--impure`**: Run Home Manager with `--impure` so the flake can read the local configuration outside the repository.
 5. **Apply directly**: Apply all user packages and environment configuration in one step.
 
@@ -166,7 +166,7 @@ To use all Nix packages and Fish aliases, switch your terminal shell to the Fish
 
 | Problem | Quick Fix | Details |
 |---|---|---|
-| Nix cannot find the local host file | Make sure `~/.config/limac/host.nix` exists and the command includes `--impure` | [OPERATIONS.md §10.1](docs/OPERATIONS.md#101-nix-提示找不到本地-host-文件) (Chinese) |
+| Nix cannot find the local host file | Make sure `~/.config/nix-home-manager/host.nix` exists and the command includes `--impure` | [OPERATIONS.md §10.1](docs/OPERATIONS.md#101-nix-提示找不到本地-host-文件) (Chinese) |
 | `nix fmt` reports `does not provide attribute 'formatter...'` | Make sure `systems` in `flake.nix` includes the current architecture | [OPERATIONS.md §10.2](docs/OPERATIONS.md#102-运行-nix-fmt-报错-does-not-provide-attribute-formatter) (Chinese) |
 
 ---

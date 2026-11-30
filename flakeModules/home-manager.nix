@@ -29,8 +29,12 @@ let
   # When running with --impure, the per-machine config living outside the repo
   # is imported here. In pure mode HOME is empty, so it is skipped.
   userHome = builtins.getEnv "HOME";
-  localHostFile = "${userHome}/.config/limac/host.nix";
-  hasLocalHost = userHome != "" && builtins.pathExists localHostFile;
+  primaryHostFile = "${userHome}/.config/nix-home-manager/host.nix";
+  legacyHostFile = "${userHome}/.config/limac/host.nix";
+  hasPrimaryHost = userHome != "" && builtins.pathExists primaryHostFile;
+  hasLegacyHost = userHome != "" && builtins.pathExists legacyHostFile;
+  localHostFile = if hasPrimaryHost then primaryHostFile else legacyHostFile;
+  hasLocalHost = hasPrimaryHost || hasLegacyHost;
 
   mkHomeConfig =
     system:

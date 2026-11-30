@@ -235,8 +235,15 @@ render_profiles_block() {
 generate_host_config() {
     local current_user
     current_user=$(whoami)
-    local local_config_dir="$HOME/.config/limac"
+    local local_config_dir="$HOME/.config/nix-home-manager"
     local host_file="$local_config_dir/host.nix"
+    local legacy_host_file="$HOME/.config/limac/host.nix"
+
+    if [ ! -f "$host_file" ] && [ -f "$legacy_host_file" ]; then
+        mkdir -p "$local_config_dir"
+        cp "$legacy_host_file" "$host_file"
+        log_info "已将旧配置 $legacy_host_file 复制到 $host_file，原文件保留。"
+    fi
 
     if [ -f "$host_file" ]; then
         log_info "检测到已存在本地 Host 配置文件: $host_file，将直接使用该配置。"
@@ -324,7 +331,7 @@ EOF
 
 # 幂等保障：若既有 host.nix 缺少 profiles 块，进入自选流程补齐
 ensure_profiles() {
-    local host_file="$HOME/.config/limac/host.nix"
+    local host_file="$HOME/.config/nix-home-manager/host.nix"
 
     if [ ! -f "$host_file" ]; then
         return 0
@@ -415,7 +422,7 @@ replace_profiles_block() {
 
 # 若 host.nix 已存在且包含 profiles 块，询问用户是否重新选择
 maybe_reselect_profiles() {
-    local host_file="$HOME/.config/limac/host.nix"
+    local host_file="$HOME/.config/nix-home-manager/host.nix"
 
     if [ ! -f "$host_file" ]; then
         return 0
@@ -522,7 +529,7 @@ check_nix_daemon_access() {
 apply_home_manager() {
     log_info "应用 Home Manager 配置, 配置名: $SYSTEM_NAME"
 
-    # 使用 --impure 以允许 flake 读取仓库外的 ~/.config/limac/host.nix
+    # 使用 --impure 以允许 flake 读取仓库外的 ~/.config/nix-home-manager/host.nix
     nix run "nixpkgs#home-manager" -- switch --flake ".#$SYSTEM_NAME" --impure
 
     log_success "Home Manager 配置应用完成"

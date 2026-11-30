@@ -21,7 +21,7 @@
 - **跨平台统一**：一套配置覆盖 Linux、macOS 与 WSL2。
 - **声明式环境**：基于 Nix Flakes，环境可复现、可版本控制。
 - **Home Manager**：集中管理 Shell、Git、工具链与 dotfiles。
-- **自动 Host 生成**：运行一条脚本即可在 `~/.config/limac/host.nix` 生成属于你的本地配置。
+- **自动 Host 生成**：运行一条脚本即可在 `~/.config/nix-home-manager/host.nix` 生成属于你的本地配置。
 - **分领域包管理**：AI、Python、Java、C++、嵌入式、容器、IDE 按需启用。
 - **内置维护工具**：`nix fmt` 格式化、`bin/update-flake` 更新依赖。
 
@@ -114,7 +114,7 @@ bin/home-manager-setup
 
 1. **检查依赖**：确认 Nix、Git 与 Nix daemon 可访问。
 2. **开启 Flakes**：自动配置 `~/.config/nix/nix.conf`。
-3. **生成本地专属配置文件**：根据当前系统用户名和平台，在 `~/.config/limac/host.nix` 创建配置，并**自选启用的 profile**（core/Python/Java/C++/AI/嵌入式/容器，默认全部不启用，清单解析自 `home/packages.nix`）。
+3. **生成本地专属配置文件**：根据当前系统用户名和平台，在 `~/.config/nix-home-manager/host.nix` 创建配置，并**自选启用的 profile**（core/Python/Java/C++/AI/嵌入式/容器，默认全部不启用，清单解析自 `home/packages.nix`）。
 4. **使用 `--impure` 应用**：脚本会带 `--impure` 运行 home-manager，使 flake 能够读取仓库外的本地配置。
 5. **直接应用**：一键应用所有用户包与环境配置。
 
@@ -166,7 +166,7 @@ bin/home-manager-setup --profiles core,python --git-name "你的名字" --git-em
 
 | 问题 | 快速解决 | 详情 |
 |---|---|---|
-| Nix 提示找不到本地 host 文件 | 确认 `~/.config/limac/host.nix` 存在，且命令带 `--impure` | [OPERATIONS.md §10.1](docs/OPERATIONS.md#101-nix-提示找不到本地-host-文件) |
+| Nix 提示找不到本地 host 文件 | 确认 `~/.config/nix-home-manager/host.nix` 存在，且命令带 `--impure` | [OPERATIONS.md §10.1](docs/OPERATIONS.md#101-nix-提示找不到本地-host-文件) |
 | `nix fmt` 报错 `does not provide attribute 'formatter...'` | 确认 `flake.nix` 的 `systems` 包含当前架构 | [OPERATIONS.md §10.2](docs/OPERATIONS.md#102-运行-nix-fmt-报错-does-not-provide-attribute-formatter) |
 
 ---
