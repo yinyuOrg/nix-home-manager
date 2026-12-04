@@ -1,5 +1,6 @@
 <div align="center">
 <h1>nix-home-manager</h1>
+</div>
 
 ---
 
